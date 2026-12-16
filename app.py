@@ -137,11 +137,11 @@ SECTION_E_ROWS = [
 ]
 
 ALL_SECTIONS = [
-    (SECTION_A_TITLE, None, SECTION_A_ROWS),
-    (SECTION_B_TITLE, None, SECTION_B_ROWS),
-    (SECTION_C_TITLE, None, SECTION_C_ROWS),
-    (SECTION_D_TITLE, None, SECTION_D_ROWS),
-    (SECTION_E_INTRO, SECTION_E_INTRO, SECTION_E_ROWS),
+    (SECTION_A_TITLE, SECTION_A_ROWS),
+    (SECTION_B_TITLE, SECTION_B_ROWS),
+    (SECTION_C_TITLE, SECTION_C_ROWS),
+    (SECTION_D_TITLE, SECTION_D_ROWS),
+    (SECTION_E_INTRO, SECTION_E_ROWS),
 ]
 
 
@@ -156,9 +156,7 @@ def render_section_table(rows: list[dict[str, str]]) -> None:
 
 st.title("Nepali Health News Structured Analytics")
 
-tab_project, tab_endpoints, tab_raw = st.tabs(
-    ["1. The project", "2. The endpoints", "Exact verbatim text"]
-)
+tab_project, tab_endpoints = st.tabs(["1. The project", "2. The endpoints"])
 
 with tab_project:
     render_verbatim_block(PROJECT_OVERVIEW)
@@ -182,7 +180,7 @@ with tab_endpoints:
         "Search endpoints, descriptions, or implementation notes"
     )
 
-    for section_heading, section_note, rows in ALL_SECTIONS:
+    for section_heading, rows in ALL_SECTIONS:
         if category_filter != "All groups" and category_filter != section_heading:
             continue
 
@@ -207,37 +205,3 @@ with tab_endpoints:
             st.subheader(section_heading)
 
         render_section_table(filtered_rows)
-
-with tab_raw:
-    full_verbatim = "\n".join(
-        [
-            PROJECT_OVERVIEW,
-            ENDPOINTS_INTRO,
-            SECTION_A_TITLE,
-            *[
-                f"{r['Endpoint']} | {r['What it shows']} | {r['How it is built']}"
-                for r in SECTION_A_ROWS
-            ],
-            SECTION_B_TITLE,
-            *[
-                f"{r['Endpoint']} | {r['What it shows']} | {r['How it is built']}"
-                for r in SECTION_B_ROWS
-            ],
-            SECTION_C_TITLE,
-            *[
-                f"{r['Endpoint']} | {r['What it shows']} | {r['How it is built']}"
-                for r in SECTION_C_ROWS
-            ],
-            SECTION_D_TITLE,
-            *[
-                f"{r['Endpoint']} | {r['What it shows']} | {r['How it is built']}"
-                for r in SECTION_D_ROWS
-            ],
-            SECTION_E_INTRO,
-            *[
-                f"{r['Endpoint']} | {r['What it shows']} | {r['How it is built']}"
-                for r in SECTION_E_ROWS
-            ],
-        ]
-    )
-    st.text_area("Complete verbatim text", value=full_verbatim, height=600)
