@@ -1,7 +1,6 @@
 # import streamlit as st
 # import matplotlib.pyplot as plt
 
-# st.title("News Analytics app")
 
 import streamlit as st
 import pandas as pd
@@ -154,7 +153,7 @@ def render_section_table(rows: list[dict[str, str]]) -> None:
     st.dataframe(df, use_container_width=True, hide_index=True)
 
 
-st.title("Nepali Health News Structured Analytics")
+st.title("Health News Analytics")
 
 tab_project, tab_endpoints = st.tabs(["1. The project", "2. The endpoints"])
 
